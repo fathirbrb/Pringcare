@@ -58,7 +58,7 @@ function renderKpi() {
   $('kpi-total-note').innerHTML = growth === null
     ? (partial ? `${fmt(kpi.kecamatan_tercatat)} dari ${fmt(kpi.jumlah_kecamatan)} kecamatan tercatat` : 'Di Kabupaten Pringsewu')
     : `<span class="growth ${growth < 0 ? 'negative' : ''}">${icon(growth < 0 ? 'trending-down' : 'trending-up')}${growth > 0 ? '+' : ''}${pct(growth)}</span> dibanding ${state.year - 1}`;
-  $('kpi-prioritas-note').innerHTML = `<span class="priority-flag" aria-hidden="true"></span> Skor akses ${fmt(kecamatan[0].skor)} / 100`;
+  $('kpi-prioritas-note').textContent = `Skor akses ${fmt(kecamatan[0].skor)} / 100`;
   const partialMessage = `Tahun ${state.year} memuat data ${fmt(kpi.kecamatan_tercatat)} dari ${fmt(kpi.jumlah_kecamatan)} kecamatan. Angka lansia dihitung dari data yang sudah tersedia.`;
   message($('year-status'), partial ? partialMessage : '');
   $('map-count').textContent = `${fmt(state.districtPoints.length)} titik kecamatan`;
@@ -67,9 +67,10 @@ function renderKpi() {
 function renderRanks() {
   $('rank-body').innerHTML = state.summary.kecamatan.map(row => `
     <tr>
-      <td><span class="rank-number ${row.peringkat === 1 ? 'leading' : ''}">${row.peringkat}</span></td>
+      <td class="rank-number">${row.peringkat}</td>
       <td><button type="button" class="row-link" data-code="${esc(row.kode)}">${esc(row.nama)}</button></td>
-      <td><span class="score ${badge(row.kelas)}">${fmt(row.skor)}</span></td>
+      <td><span class="pill ${badge(row.kelas)}">${esc(row.kelas)}</span></td>
+      <td class="rank-score">${fmt(row.skor)}</td>
     </tr>`).join('');
 }
 
@@ -91,7 +92,7 @@ function renderAccess() {
     (!priority || row.kelas === priority) && row.nama.toLocaleLowerCase('id').includes(name));
   $('access-body').innerHTML = rows.map(row => `
     <tr><td><button type="button" class="row-link" data-code="${esc(row.kode)}">${esc(row.nama)}</button></td>
-      <td><span class="pill ${badge(row.kelas)}">${fmt(row.waktu_mnt)} menit</span></td><td>${fmt(row.lansia)}</td></tr>
+      <td class="travel-time">${fmt(row.waktu_mnt)} menit</td><td>${fmt(row.lansia)}</td></tr>
   `).join('') || '<tr><td colspan="3" class="empty-row">Kecamatan tidak ditemukan.</td></tr>';
 }
 
@@ -362,7 +363,6 @@ function setNavigation() {
     const active = link.getAttribute('href') === hash;
     if (active) {
       link.setAttribute('aria-current', 'location');
-      $('breadcrumb-page').textContent = link.textContent.trim();
     } else link.removeAttribute('aria-current');
   });
 }

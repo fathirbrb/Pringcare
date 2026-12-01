@@ -1,14 +1,14 @@
-import { $, esc, fmt } from './format.js';
-
-const teal = '#117e70';
-const ink = '#415d54';
+import { $, esc, fmt, token } from './format.js';
 
 export function createTrend() {
+  const brand = token('brand');
+  const surface = token('surface');
+  const ticks = { color: token('text-secondary'), font: { family: token('ui-font'), size: 12 } };
   const chart = new Chart($('trend-chart'), {
     type: 'line',
     data: { labels: [], datasets: [{
-      label: 'Jumlah lansia', data: [], fill: true, backgroundColor: '#ccebe1a6', borderColor: teal,
-      borderWidth: 2.5, tension: .24, pointBorderColor: teal, pointBackgroundColor: '#fff',
+      label: 'Jumlah lansia', data: [], fill: true, backgroundColor: token('brand-soft'), borderColor: brand,
+      borderWidth: 2.5, tension: .24, pointBorderColor: brand, pointBackgroundColor: surface,
       pointBorderWidth: 2, pointHoverRadius: 6, spanGaps: false
     }] },
     options: {
@@ -16,12 +16,16 @@ export function createTrend() {
       interaction: { mode: 'index', intersect: false },
       layout: { padding: { top: 5, right: 6, bottom: 0 } },
       scales: {
-        x: { grid: { display: false }, ticks: { color: ink, font: { size: 11 } } },
-        y: { grid: { color: '#e7efeb' }, border: { display: false }, ticks: { color: ink, maxTicksLimit: 5, callback: fmt, font: { size: 11 } } }
+        x: { grid: { display: false }, border: { color: token('border') }, ticks },
+        y: { grid: { color: token('border') }, border: { display: false }, ticks: { ...ticks, maxTicksLimit: 5, callback: fmt } }
       },
       plugins: {
         legend: { display: false },
-        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${fmt(ctx.parsed.y)} ${ctx.dataset.unit}` } }
+        tooltip: {
+          backgroundColor: token('text'), titleColor: surface, bodyColor: surface,
+          padding: 10, cornerRadius: 8,
+          callbacks: { label: ctx => `${ctx.dataset.label} · ${fmt(ctx.parsed.y)} ${ctx.dataset.unit}` }
+        }
       }
     }
   });
@@ -42,7 +46,7 @@ export function createTrend() {
     Object.assign(chart.data.datasets[0], {
       label: density ? 'Kepadatan lansia' : 'Jumlah lansia', unit, data: values,
       pointRadius: data.tahun_tersedia.map(year => year === data.tahun ? 5 : 3),
-      pointBackgroundColor: data.tahun_tersedia.map(year => year === data.tahun ? teal : '#fff')
+      pointBackgroundColor: data.tahun_tersedia.map(year => year === data.tahun ? brand : surface)
     });
     chart.update();
     $('chart-data').innerHTML = `<table><thead><tr><th scope="col">Tahun</th><th scope="col">${esc(chart.data.datasets[0].label)} (${unit})</th></tr></thead>

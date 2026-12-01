@@ -1,14 +1,16 @@
-import { $, esc, fmt, icon } from './format.js';
+import { $, badge, esc, fmt, icon, token } from './format.js';
 
 const densityBreaks = [50, 100, 150];
-const colors = ['#e2f4ec', '#bae5d6', '#8acdb7', '#4eab92'];
-const priorities = { Tinggi: '#d75b54', Sedang: '#d59a33', Rendah: '#159582' };
+const colors = [1, 2, 3, 4].map(level => token(`density-${level}`));
+const priorities = Object.fromEntries(['high', 'mid', 'low'].map(level => [level, token(`priority-${level}`)]));
+const simulation = token('simulation');
+const simulationOpacity = Number(token('simulation-opacity'));
 const districtStyle = properties => {
   const value = properties.kepadatan;
   const index = densityBreaks.findIndex(limit => value < limit);
   return {
-    color: '#378677', weight: 1.65, opacity: .92, fillOpacity: value == null ? .24 : .65,
-    fillColor: value == null ? '#dae5e0' : colors[index === -1 ? colors.length - 1 : index]
+    color: token('brand'), weight: 1.65, opacity: .85, fillOpacity: value == null ? .24 : .72,
+    fillColor: value == null ? token('border') : colors[index === -1 ? colors.length - 1 : index]
   };
 };
 
@@ -39,7 +41,7 @@ export function createMap({ onFocus, onDetail, onPlace, onScenario, cartoKey }) 
   map.attributionControl.setPrefix(false);
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
-  for (const [name, z] of [['districtShapes', 405], ['positionRadii', 410], ['districtPoints', 450], ['labels', 465]]) {
+  for (const [name, z] of [['districtShapes', 405], ['positionRadii', 410], ['districtPoints', 450], ['labels', 630]]) {
     map.createPane(name).style.zIndex = z;
   }
 
@@ -103,11 +105,6 @@ export function createMap({ onFocus, onDetail, onPlace, onScenario, cartoKey }) 
     if (input.checked) enableLayer(key);
     else map.removeLayer(groups[key]);
   }));
-  const densities = ['<50', '50–<100', '100–<150', '≥150'];
-  const densityTooltip = 'Kepadatan lansia (jiwa/km²): ' + densities.join(', ');
-  $('density-swatches').parentElement.title = densityTooltip;
-  $('density-swatches').setAttribute('role', 'img');
-  $('density-swatches').setAttribute('aria-label', densityTooltip);
   map.on('click', event => {
     if (placing) onPlace([event.latlng.lng, event.latlng.lat]);
     else if (!$('layers').hidden) $('layer-toggle').click();
@@ -152,7 +149,7 @@ export function createMap({ onFocus, onDetail, onPlace, onScenario, cartoKey }) 
         label.textContent = p.nama;
         return L.circleMarker(latlng, {
           pane: 'districtPoints', radius: 7, className: 'district-point',
-          color: '#fff', weight: 2, fillOpacity: 1, fillColor: priorities[p.kelas]
+          color: token('surface'), weight: 2, fillOpacity: 1, fillColor: priorities[badge(p.kelas)]
         }).bindTooltip(label, {
           pane: 'labels', permanent: true, direction: 'top', offset: [0, -9],
           opacity: 1, className: 'district-label'
@@ -185,10 +182,11 @@ export function createMap({ onFocus, onDetail, onPlace, onScenario, cartoKey }) 
       const p = feature.properties;
       const coords = feature.geometry.coordinates.toReversed();
       const saved = p.asal === 'simulasi';
-      const color = saved ? '#7758b5' : '#487399';
+      const color = saved ? simulation : token('planned-position');
       const circle = L.circle(coords, {
         radius: p.radius_km * 1_000, pane: 'positionRadii', opacity: .57, color, weight: 1.3,
-        dashArray: '5 5', fillOpacity: .045, interactive: false
+        className: saved ? 'simulation-radius' : 'planned-radius',
+        dashArray: '5 5', fillOpacity: saved ? simulationOpacity : .045, interactive: false
       }).addTo(groups.pos);
       const marker = L.marker(coords, {
         icon: siteIcon(saved ? 'pos saved' : 'pos', p.jns_inter.includes('Ambulans') ? 'ambulance' : 'navigation'),
@@ -222,15 +220,15 @@ export function createMap({ onFocus, onDetail, onPlace, onScenario, cartoKey }) 
     const coords = coordinates.toReversed();
     if (Number.isFinite(radius)) {
       L.circle(coords, {
-        radius: radius * 1_000, pane: 'positionRadii', color: '#7446b0', weight: 2,
-        dashArray: '5 4', fillOpacity: .1, interactive: false
+        radius: radius * 1_000, pane: 'positionRadii', color: simulation, weight: 2,
+        className: 'simulation-radius', dashArray: '5 4', fillOpacity: simulationOpacity, interactive: false
       }).addTo(preview);
     }
     L.marker(coords, { icon: siteIcon('pos saved', 'map-pin'), interactive: false, keyboard: false }).addTo(preview);
     for (const district of coveredDistricts) {
       const layer = index.districtPoint.get(district.kode);
       L.circleMarker(layer.getLatLng(), {
-        radius: 11, pane: 'districtPoints', color: '#7446b0', fill: false, weight: 2, interactive: false
+        radius: 11, pane: 'districtPoints', color: simulation, fill: false, weight: 2, interactive: false
       }).addTo(preview);
     }
   }

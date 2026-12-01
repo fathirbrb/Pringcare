@@ -1,4 +1,6 @@
 export const $ = id => document.getElementById(id);
+const theme = getComputedStyle(document.documentElement);
+export const token = name => theme.getPropertyValue(`--${name}`).trim();
 const formatter = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 });
 const percentFormatter = new Intl.NumberFormat('id-ID', { style: 'percent', maximumFractionDigits: 1 });
 

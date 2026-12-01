@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102f2c">
+  <meta name="theme-color" content="#0F766E">
   <meta name="description" content="WebGIS pemetaan akses rujukan lansia dan simulasi layanan kesehatan bergerak di Kabupaten Pringsewu.">
   <title>Pringcare · Akses Rujukan Lansia</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -24,44 +24,37 @@
 </head>
 <body>
   <a class="skip-link" href="#konten">Ke konten</a>
-  <aside class="sidebar" aria-label="Navigasi utama">
-    <a class="brand" href="#ringkasan">
-      <span class="brand-mark" aria-hidden="true"><i class="icon-cross"></i></span>
-      <span><strong>Pringcare<span class="brand-period">.</span></strong><small>WEBGIS KESEHATAN</small></span>
-    </a>
-    <div class="sidebar-rule"></div>
-    <p class="nav-label">PEMANTAUAN</p>
-    <nav class="nav">
-      <a href="#ringkasan" aria-current="location"><i class="icon-layout-dashboard"></i> Ringkasan</a>
-      <a href="#peta-akses"><i class="icon-map"></i> Peta Akses</a>
-      <a href="#peringkat"><i class="icon-list-ordered"></i> Peringkat Prioritas</a>
-      <a href="#tren"><i class="icon-chart-no-axes-combined"></i> Tren Lansia</a>
-    </nav>
-    <p class="nav-label nav-label-spaced">PERENCANAAN</p>
-    <nav class="nav">
-      <a href="#skenario"><i class="icon-map-pin-plus"></i> Simulasi Pos</a>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <a class="brand" href="#ringkasan">
+        <span class="brand-mark" aria-hidden="true"><i class="icon-cross"></i></span>
+        <strong>Pringcare</strong>
+      </a>
+      <span class="brand-context">WebGIS Kesehatan</span>
+    </div>
+    <button class="button header-action" id="open-input"><i class="icon-plus" aria-hidden="true"></i> Input Data Lansia</button>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#ringkasan" aria-current="location"><i class="icon-layout-dashboard" aria-hidden="true"></i><span>Ringkasan</span></a>
+      <a href="#peta-akses" aria-label="Peta Akses"><i class="icon-map" aria-hidden="true"></i><span>Peta<span class="nav-qualifier"> Akses</span></span></a>
+      <a href="#peringkat" aria-label="Peringkat Prioritas"><i class="icon-list-ordered" aria-hidden="true"></i><span><span class="nav-qualifier">Peringkat </span>Prioritas</span></a>
+      <a href="#tren" aria-label="Tren Lansia"><i class="icon-chart-no-axes-combined" aria-hidden="true"></i><span>Tren<span class="nav-qualifier"> Lansia</span></span></a>
+      <a href="#skenario" aria-label="Simulasi Pos"><i class="icon-map-pin-plus" aria-hidden="true"></i><span>Simulasi<span class="nav-qualifier"> Pos</span></span></a>
     </nav>
     <div class="sidebar-bottom">
-      <button class="nav-button" id="open-method"><i class="icon-info"></i> Sumber &amp; Metodologi</button>
-      <div class="region">
-        <span aria-hidden="true"><i class="icon-map-pin"></i></span>
-        <div><strong>Kab. Pringsewu</strong><small>Provinsi Lampung</small></div>
-      </div>
+      <button class="nav-button" id="open-method" aria-label="Sumber dan Metodologi"><i class="icon-info" aria-hidden="true"></i><span>Sumber &amp; Metodologi</span></button>
     </div>
   </aside>
 
   <div class="workspace">
-    <header class="topbar">
-      <div class="breadcrumb"><i class="icon-layout-grid" aria-hidden="true"></i><span>Dashboard</span><i class="icon-chevron-right" aria-hidden="true"></i><strong id="breadcrumb-page">Ringkasan</strong></div>
-      <button class="button outline" id="open-input"><i class="icon-plus" aria-hidden="true"></i> Input Data Lansia</button>
-    </header>
-
     <main id="konten">
       <section id="ringkasan" aria-labelledby="page-title">
         <header class="page-head">
           <div>
             <h1 id="page-title">Akses Rujukan Lansia</h1>
-            <p>Pemetaan Akses Rujukan Lansia Kabupaten Pringsewu</p>
+            <p>Kabupaten Pringsewu, Lampung</p>
           </div>
           <div class="year-control">
             <span class="year-caption"><i class="icon-calendar-days" aria-hidden="true"></i> Tahun analisis</span>
@@ -73,22 +66,22 @@
 
         <div class="kpi-grid">
           <article class="kpi">
-            <div class="kpi-label"><span class="kpi-icon teal"><i class="icon-users" aria-hidden="true"></i></span> Total Populasi Lansia</div>
+            <div class="kpi-label">Total Populasi Lansia</div>
             <strong id="kpi-total">—</strong>
             <div class="kpi-foot" id="kpi-total-note">Di Kabupaten Pringsewu</div>
           </article>
           <article class="kpi">
-            <div class="kpi-label"><span class="kpi-icon amber"><i class="icon-map-pin-off" aria-hidden="true"></i></span> Kecamatan di Luar Jangkauan</div>
+            <div class="kpi-label">Kecamatan di Luar Jangkauan</div>
             <strong id="kpi-kecamatan-luar">—</strong>
             <div class="kpi-foot">Waktu tempuh dari titik kecamatan &gt;55 menit</div>
           </article>
           <article class="kpi">
-            <div class="kpi-label"><span class="kpi-icon rose"><i class="icon-heart-pulse" aria-hidden="true"></i></span> Lansia di Kecamatan Luar Jangkauan</div>
+            <div class="kpi-label">Lansia di Kecamatan Luar Jangkauan</div>
             <strong id="kpi-luar">—</strong>
             <div class="kpi-foot">Total populasi kecamatan dalam kategori tersebut</div>
           </article>
           <article class="kpi">
-            <div class="kpi-label"><span class="kpi-icon blue"><i class="icon-flag" aria-hidden="true"></i></span> Kecamatan Prioritas Utama</div>
+            <div class="kpi-label">Kecamatan Prioritas Utama</div>
             <strong id="kpi-prioritas" class="kpi-place">—</strong>
             <div class="kpi-foot" id="kpi-prioritas-note">Peringkat akses rujukan</div>
           </article>
@@ -98,13 +91,13 @@
       <div class="map-grid">
         <section id="peta-akses" class="card map-card" aria-labelledby="map-title">
           <header class="card-head">
-            <div><h2 id="map-title">Peta Akses Rujukan</h2><p>Distribusi lansia dan jangkauan rumah sakit rujukan</p></div>
+            <div><h2 id="map-title">Peta Akses Rujukan</h2><p>Sebaran lansia dan akses ke RSU</p></div>
             <button class="button primary" id="start-simulation"><i class="icon-map-pin-plus" aria-hidden="true"></i><span>Simulasi Pos</span></button>
           </header>
           <div class="map-frame" id="map-frame">
             <div id="map" tabindex="0" aria-label="Peta interaktif Kabupaten Pringsewu"></div>
             <div class="map-tools">
-              <button id="layer-toggle" class="map-button layer-toggle" type="button" aria-expanded="false" aria-controls="layers"><i class="icon-layers" aria-hidden="true"></i> <span>Layer</span></button>
+              <button id="layer-toggle" class="map-button" type="button" aria-expanded="false" aria-controls="layers"><i class="icon-layers" aria-hidden="true"></i> Lapisan</button>
               <button id="map-fit" class="map-button icon-button" type="button" aria-label="Kembali ke cakupan kabupaten" title="Cakupan kabupaten"><i class="icon-scan" aria-hidden="true"></i></button>
             </div>
             <div class="layers-panel" id="layers" hidden>
@@ -112,7 +105,7 @@
               <select id="basemap" aria-describedby="basemap-note"><option value="osm">OpenStreetMap</option><option value="carto" disabled>CartoDB Positron</option></select>
               <p class="basemap-note" id="basemap-note">Positron tersedia saat kunci CARTO dikonfigurasi.</p>
               <fieldset>
-                <legend>Layer tematik</legend>
+                <legend>Lapisan tematik</legend>
                 <label><input type="checkbox" data-layer="district" checked> Batas &amp; kepadatan kecamatan</label>
                 <label><input type="checkbox" data-layer="districtPoint" checked> Titik kecamatan</label>
                 <label><input type="checkbox" data-layer="rsu" checked> Rumah sakit rujukan</label>
@@ -120,27 +113,43 @@
               </fieldset>
             </div>
             <div class="map-message" id="map-message" role="status" hidden><i class="icon-map-pin" aria-hidden="true"></i> Klik lokasi di peta untuk menempatkan pos.</div>
-            <div class="map-legend" aria-label="Legenda peta">
-              <strong>Kelas prioritas kecamatan</strong>
-              <div class="legend-row">
-                <span><b class="dot tinggi"></b>Tinggi</span><span><b class="dot sedang"></b>Sedang</span><span><b class="dot rendah"></b>Rendah</span>
-              </div>
-              <div class="legend-density"><span id="density-swatches" class="swatches"><b></b><b></b><b></b><b></b></span><span>Kepadatan lansia</span></div>
-              <div class="legend-sites"><span><i class="icon-plus"></i> RSU</span><span><i class="icon-navigation"></i> Pos intervensi</span></div>
-            </div>
             <p class="tile-status" id="tile-status" role="status" hidden>Peta dasar belum tersedia.</p>
           </div>
-          <footer class="map-footer"><span><i class="icon-map-pin" aria-hidden="true"></i> Kabupaten Pringsewu, Lampung</span><span id="map-count">9 titik kecamatan</span></footer>
+          <div class="map-legend" role="group" aria-label="Legenda peta">
+            <div class="legend-group">
+              <strong>Prioritas kecamatan</strong>
+              <div class="legend-items">
+                <span><b class="dot high" aria-hidden="true"></b>Tinggi</span>
+                <span><b class="dot mid" aria-hidden="true"></b>Sedang</span>
+                <span><b class="dot low" aria-hidden="true"></b>Rendah</span>
+              </div>
+            </div>
+            <div class="legend-group legend-density">
+              <strong>Kepadatan lansia <small>(jiwa/km²)</small></strong>
+              <div class="density-scale">
+                <span>&lt;50</span><span>50–&lt;100</span><span>100–&lt;150</span><span>≥150</span>
+              </div>
+            </div>
+            <div class="legend-group legend-sites">
+              <strong>Fasilitas &amp; pos</strong>
+              <div class="legend-items">
+                <span><b class="legend-marker hospital" aria-hidden="true"><i class="icon-plus"></i></b>RSU</span>
+                <span><b class="legend-marker planned" aria-hidden="true"><i class="icon-navigation"></i></b>Pos arsip</span>
+                <span><b class="legend-radius" aria-hidden="true"></b>Pos &amp; radius simulasi</span>
+              </div>
+            </div>
+          </div>
+          <footer class="map-footer"><span id="map-count">9 titik kecamatan</span></footer>
         </section>
 
         <section id="peringkat" class="card rank-card" aria-labelledby="rank-title">
-          <header class="card-head rank-head">
-            <div class="rank-title-row"><span class="section-icon"><i class="icon-list-ordered" aria-hidden="true"></i></span><div><h2 id="rank-title">Prioritas Kecamatan</h2><p>Peringkat berdasarkan skor akses</p></div></div>
+          <header class="card-head">
+            <div><h2 id="rank-title">Prioritas Kecamatan</h2><p>Peringkat berdasarkan skor akses</p></div>
           </header>
           <div class="rank-table-wrap">
             <table class="rank-table" aria-label="Peringkat prioritas kecamatan">
-              <thead><tr><th scope="col">No.</th><th scope="col">Kecamatan</th><th scope="col">Skor</th></tr></thead>
-              <tbody id="rank-body"><tr><td colspan="3">Memuat data…</td></tr></tbody>
+              <thead><tr><th scope="col">No.</th><th scope="col">Kecamatan</th><th scope="col">Kelas</th><th scope="col">Skor</th></tr></thead>
+              <tbody id="rank-body"><tr><td colspan="4">Memuat data…</td></tr></tbody>
             </table>
           </div>
           <footer class="rank-footer"><i class="icon-mouse-pointer-2" aria-hidden="true"></i> Pilih kecamatan untuk melihat detail di peta.</footer>
