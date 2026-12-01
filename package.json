@@ -1,0 +1,31 @@
+{
+  "name": "pringcare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebGIS akses rujukan lansia Kabupaten Pringsewu",
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || 24.x"
+  },
+  "scripts": {
+    "prestart": "npm run build:vercel",
+    "start": "node --env-file-if-exists=.env server.js",
+    "build:vercel": "node scripts/prepare-vercel.js",
+    "data:convert": "node scripts/convert-data.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "@supabase/supabase-js": "^2.120.0",
+    "@turf/distance": "^7.2.0",
+    "adm-zip": "^0.6.1",
+    "chart.js": "^4.5.0",
+    "csv-parse": "^7.0.3",
+    "express": "^5.1.0",
+    "leaflet": "^1.9.4",
+    "lucide-static": "^0.468.0",
+    "proj4": "^2.19.0",
+    "shpjs": "^6.2.0",
+    "wkx": "^0.5.0"
+  }
+}

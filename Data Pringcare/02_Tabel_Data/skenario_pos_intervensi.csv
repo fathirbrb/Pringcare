@@ -1,0 +1,7 @@
+id_pos,kd_pos,nm_pos,jns_inter,lokasi_smp,kec_cakup,jml_pekon,lan_cakup,lan_tolong,wkt_sebelm,wkt_sesudh,frek_mobil,unit_ambln,prior_pos,lon,lat,utm_x,utm_y
+1,POS-01,Pos 01: Pagelaran Utara,Ambulans ALS 24 Jam + Mobile Geriatri,Simpul Koridor Kec. Pagelaran Utara,Pagelaran Utara,10,3900,3090,59.3,18.1,2x Seminggu (Homecare & Degeneratif),2,Prioritas 1 (Utama),104.880655,-5.30205,486776.38,9413946.11
+2,POS-02,Pos 02: Pardasuka Selatan,Ambulans ALS 24 Jam + Mobile Geriatri,Simpul Koridor Kec. Pardasuka,Pardasuka,13,5900,4885,60.0,18.7,2x Seminggu (Homecare & Skrining),2,Prioritas 1 (Utama),104.908363,-5.432601,489848.61,9399515.58
+3,POS-03,Pos 03: Banyumas-Pagelaran,Ambulans Satelit + Mobile Clinic,Simpul Koridor Kec. Banyumas,Banyumas & Pagelaran,33,13975,919,22.2,13.3,1x Seminggu (Mobile Clinic Rutin),1,Prioritas 2 (Sekunder),104.909013,-5.288602,489918.18,9415433.16
+4,POS-04,Pos 04: Sukoharjo-Adiluwih,Ambulans Satelit + Mobile Clinic,Simpul Koridor Kec. Sukoharjo,Adiluwih & Sukoharjo,30,13602,2546,26.9,15.5,1x Seminggu (Skrining Degeneratif),1,Prioritas 2 (Sekunder),105.030282,-5.311352,503355.26,9412919.12
+5,POS-05,Pos 05: Ambarawa,Pos Singgah Ambulans & Posyandu Plus,Simpul Koridor Kec. Ambarawa,Ambarawa,9,4145,0,14.2,10.7,2x Sebulan (Posyandu Lansia Plus),1,Prioritas 3 (Penyangga),104.96581,-5.420052,496212.44,9400903.42
+6,POS-06,Pos 06: Gadingrejo,Sub-Depot Ambulans Rujukan Cepat,Simpul Koridor Kec. Gadingrejo,Gadingrejo,23,10461,0,10.8,9.0,2x Sebulan (Monitoring Rutin),1,Prioritas 3 (Penyangga),105.028047,-5.378252,503107.24,9405523.98

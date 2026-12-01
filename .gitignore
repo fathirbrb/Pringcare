@@ -1,0 +1,9 @@
+node_modules/
+.pringcare/
+.DS_Store
+.env
+.env.*
+!.env.example
+.vercel/
+public/data/
+public/vendor/

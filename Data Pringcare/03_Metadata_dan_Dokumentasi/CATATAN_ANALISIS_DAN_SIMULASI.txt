@@ -1,0 +1,13 @@
+================================================================================
+REKAPITULASI PRIORITAS & INDIKATOR LANSIA 9 KECAMATAN KABUPATEN PRINGSEWU
+================================================================================
+1. Pardasuka        | 13 pekon | Lansia 2026:   5900 | Terdampak: 4945 | Waktu: 56.5 mnt | P1=8, P2=5 | POS-02
+2. Pagelaran Utara  | 10 pekon | Lansia 2026:   3900 | Terdampak: 3416 | Waktu: 62.0 mnt | P1=5, P2=5 | POS-01
+3. Adiluwih         | 14 pekon | Lansia 2026:   6367 | Terdampak: 1108 | Waktu: 28.8 mnt | P1=0, P2=7 | POS-04
+4. Sukoharjo        | 16 pekon | Lansia 2026:   7235 | Terdampak: 1115 | Waktu: 25.4 mnt | P1=0, P2=4 | POS-04
+5. Ambarawa         |  9 pekon | Lansia 2026:   4145 | Terdampak:  105 | Waktu: 21.1 mnt | P1=0, P2=0 | POS-05
+6. Banyumas         | 11 pekon | Lansia 2026:   4520 | Terdampak:  606 | Waktu: 25.5 mnt | P1=0, P2=1 | POS-03
+7. Pringsewu        | 15 pekon | Lansia 2026:   8738 | Terdampak:    0 | Waktu:  5.2 mnt | P1=0, P2=0 | INTI-RSU
+8. Gadingrejo       | 23 pekon | Lansia 2026:  10461 | Terdampak:    0 | Waktu: 12.9 mnt | P1=0, P2=1 | POS-06
+9. Pagelaran        | 22 pekon | Lansia 2026:   9455 | Terdampak:    0 | Waktu: 15.3 mnt | P1=0, P2=1 | POS-03
+================================================================================

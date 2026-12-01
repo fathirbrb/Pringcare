@@ -1,0 +1,36 @@
+================================================================================
+METADATA SPASIAL DAN TABULAR PROJEK SIG
+ANALISIS AKSESIBILITAS RUJUKAN RSU KASUS DEGENERATIF LANSIA
+KABUPATEN PRINGSEWU - TEPAT 9 KECAMATAN (2021 - 2026)
+================================================================================
+
+1. RINGKASAN LAYER SPASIAL (CRS UTAMA: EPSG:32748 | SEKUNDER: EPSG:4326)
+--------------------------------------------------------------------------------
+1) Poligon Batas 9 Kecamatan (batas_kecamatan_utm48s) - Tepat 9 poligon:
+   Pringsewu, Gadingrejo, Pagelaran, Pagelaran Utara, Banyumas, Sukoharjo,
+   Adiluwih, Ambarawa, dan Pardasuka (tanpa duplikat, batas dari GADM 4.1
+   yang didissolve per kecamatan pemekaran dan dibersihkan dari celah sliver).
+2) Titik 9 Kecamatan Utama (titik_kecamatan_utm48s) - Tepat 9 titik & 9 label:
+   Memuat seluruh atribut agregat terpadu 2021-2026, penanda proyeksi 2026,
+   tren, kepadatan lansia, jarak/waktu tempuh RSU rujukan, status golden hour,
+   populasi lansia terdampak, pemeringkatan, serta simulasi skenario intervensi.
+3) Titik 4 RSU Rujukan Aktif (rsu_rujukan_utm48s) - RSIA dikecualikan:
+   - RSUD Pringsewu (1803010) - Pekon Fajar Agung Barat / Pajar Agung, Kec. Pringsewu
+   - RS Wisma Rini (1871002) - Kel. Pringsewu Selatan, Kec. Pringsewu
+   - RS Umum Mitra Husada (1802038) - Kel. Sidoharjo, Kec. Pringsewu
+   - RS Umum Surya Asih (1810003) - Kel. Pringsewu Barat / Sidoharjo, Kec. Pringsewu
+4) Titik Pos Intervensi Simulasi (pos_intervensi_utm48s) - 6 simpul:
+   Pos Siaga Ambulans & Mobile Health (POS-01 s.d. POS-06).
+
+2. REFERENSI SUMBER DATA RESMI
+--------------------------------------------------------------------------------
+- SIRS Kemenkes Dashboard: https://sirs.kemkes.go.id/fo/home/dashboard_rs
+- RSUD Pringsewu (1803010): https://sirs.kemkes.go.id/fo/home/profile_rs/1803010
+- RS Wisma Rini (1871002): https://sirs.kemkes.go.id/fo/home/profile_rs/1871002
+- RS Umum Mitra Husada (1802038): https://sirs.kemkes.go.id/fo/home/profile_rs/1802038
+- RS Umum Surya Asih (1810003): https://sirs.kemkes.go.id/fo/home/profile_rs/1810003
+- PRIMA Pringsewu - Data Penduduk: https://prima.pringsewukab.go.id/seribu-data/penduduk
+- PRIMA Pringsewu - Sosial & Kesejahteraan: https://prima.pringsewukab.go.id/seribu-data/tema/sosial-kesejahteraan
+- PRIMA Pringsewu - Indikator Lansia: https://prima.pringsewukab.go.id/seribu-data/satu-data/170
+- Ina-Geoportal BIG: https://tanahair.indonesia.go.id/
+================================================================================
