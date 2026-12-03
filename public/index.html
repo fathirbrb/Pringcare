@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0F766E">
-  <meta name="description" content="WebGIS pemetaan akses rujukan lansia dan simulasi layanan kesehatan bergerak di Kabupaten Pringsewu.">
+  <meta name="description"
+    content="WebGIS pemetaan akses rujukan lansia dan simulasi layanan kesehatan bergerak di Kabupaten Pringsewu.">
   <title>Pringcare · Akses Rujukan Lansia</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/vendor/inter/latin-400.css">
@@ -22,6 +24,7 @@
   <script defer src="/vendor/chart.js"></script>
   <script type="module" src="/js/app.js"></script>
 </head>
+
 <body>
   <a class="skip-link" href="#konten">Ke konten</a>
   <header class="topbar">
@@ -30,21 +33,28 @@
         <span class="brand-mark" aria-hidden="true"><i class="icon-cross"></i></span>
         <strong>Pringcare</strong>
       </a>
-      <span class="brand-context">WebGIS Kesehatan</span>
+      <span class="brand-context">Pringsewu</span>
     </div>
-    <button class="button header-action" id="open-input"><i class="icon-plus" aria-hidden="true"></i> Input Data Lansia</button>
+    <button class="button header-action" id="open-input"><i class="icon-plus" aria-hidden="true"></i> Input Data
+      Lansia</button>
   </header>
 
   <aside class="sidebar">
     <nav class="nav" aria-label="Navigasi utama">
-      <a href="#ringkasan" aria-current="location"><i class="icon-layout-dashboard" aria-hidden="true"></i><span>Ringkasan</span></a>
-      <a href="#peta-akses" aria-label="Peta Akses"><i class="icon-map" aria-hidden="true"></i><span>Peta<span class="nav-qualifier"> Akses</span></span></a>
-      <a href="#peringkat" aria-label="Peringkat Prioritas"><i class="icon-list-ordered" aria-hidden="true"></i><span><span class="nav-qualifier">Peringkat </span>Prioritas</span></a>
-      <a href="#tren" aria-label="Tren Lansia"><i class="icon-chart-no-axes-combined" aria-hidden="true"></i><span>Tren<span class="nav-qualifier"> Lansia</span></span></a>
-      <a href="#skenario" aria-label="Simulasi Pos"><i class="icon-map-pin-plus" aria-hidden="true"></i><span>Simulasi<span class="nav-qualifier"> Pos</span></span></a>
+      <a href="#ringkasan" aria-current="location"><i class="icon-layout-dashboard"
+          aria-hidden="true"></i><span>Ringkasan</span></a>
+      <a href="#peta-akses" aria-label="Peta Akses"><i class="icon-map" aria-hidden="true"></i><span>Peta<span
+            class="nav-qualifier"> Akses</span></span></a>
+      <a href="#peringkat" aria-label="Peringkat Prioritas"><i class="icon-list-ordered"
+          aria-hidden="true"></i><span><span class="nav-qualifier">Peringkat </span>Prioritas</span></a>
+      <a href="#tren" aria-label="Tren Lansia"><i class="icon-chart-no-axes-combined"
+          aria-hidden="true"></i><span>Tren<span class="nav-qualifier"> Lansia</span></span></a>
+      <a href="#skenario" aria-label="Simulasi Pos"><i class="icon-map-pin-plus"
+          aria-hidden="true"></i><span>Simulasi<span class="nav-qualifier"> Pos</span></span></a>
     </nav>
     <div class="sidebar-bottom">
-      <button class="nav-button" id="open-method" aria-label="Sumber dan Metodologi"><i class="icon-info" aria-hidden="true"></i><span>Sumber &amp; Metodologi</span></button>
+      <button class="nav-button" id="open-method" aria-label="Sumber dan Metodologi"><i class="icon-info"
+          aria-hidden="true"></i><span>Sumber &amp; Metodologi</span></button>
     </div>
   </aside>
 
@@ -91,18 +101,28 @@
       <div class="map-grid">
         <section id="peta-akses" class="card map-card" aria-labelledby="map-title">
           <header class="card-head">
-            <div><h2 id="map-title">Peta Akses Rujukan</h2><p>Sebaran lansia dan akses ke RSU</p></div>
-            <button class="button primary" id="start-simulation"><i class="icon-map-pin-plus" aria-hidden="true"></i><span>Simulasi Pos</span></button>
+            <div>
+              <h2 id="map-title">Peta Akses Rujukan</h2>
+              <p>Sebaran lansia dan akses ke RSU</p>
+            </div>
+            <button class="button primary" id="start-simulation"><i class="icon-map-pin-plus"
+                aria-hidden="true"></i><span>Simulasi Pos</span></button>
           </header>
           <div class="map-frame" id="map-frame">
             <div id="map" tabindex="0" aria-label="Peta interaktif Kabupaten Pringsewu"></div>
             <div class="map-tools">
-              <button id="layer-toggle" class="map-button" type="button" aria-expanded="false" aria-controls="layers"><i class="icon-layers" aria-hidden="true"></i> Lapisan</button>
-              <button id="map-fit" class="map-button icon-button" type="button" aria-label="Kembali ke cakupan kabupaten" title="Cakupan kabupaten"><i class="icon-scan" aria-hidden="true"></i></button>
+              <button id="layer-toggle" class="map-button" type="button" aria-expanded="false" aria-controls="layers"><i
+                  class="icon-layers" aria-hidden="true"></i> Lapisan</button>
+              <button id="map-fit" class="map-button icon-button" type="button"
+                aria-label="Kembali ke cakupan kabupaten" title="Cakupan kabupaten"><i class="icon-scan"
+                  aria-hidden="true"></i></button>
             </div>
             <div class="layers-panel" id="layers" hidden>
               <label for="basemap">Peta dasar</label>
-              <select id="basemap" aria-describedby="basemap-note"><option value="osm">OpenStreetMap</option><option value="carto" disabled>CartoDB Positron</option></select>
+              <select id="basemap" aria-describedby="basemap-note">
+                <option value="osm">OpenStreetMap</option>
+                <option value="carto" disabled>CartoDB Positron</option>
+              </select>
               <p class="basemap-note" id="basemap-note">Positron tersedia saat kunci CARTO dikonfigurasi.</p>
               <fieldset>
                 <legend>Lapisan tematik</legend>
@@ -112,7 +132,8 @@
                 <label><input type="checkbox" data-layer="pos" checked> Pos intervensi &amp; simulasi</label>
               </fieldset>
             </div>
-            <div class="map-message" id="map-message" role="status" hidden><i class="icon-map-pin" aria-hidden="true"></i> Klik lokasi di peta untuk menempatkan pos.</div>
+            <div class="map-message" id="map-message" role="status" hidden><i class="icon-map-pin"
+                aria-hidden="true"></i> Klik lokasi di peta untuk menempatkan pos.</div>
             <p class="tile-status" id="tile-status" role="status" hidden>Peta dasar belum tersedia.</p>
           </div>
           <div class="map-legend" role="group" aria-label="Legenda peta">
@@ -134,7 +155,8 @@
               <strong>Fasilitas &amp; pos</strong>
               <div class="legend-items">
                 <span><b class="legend-marker hospital" aria-hidden="true"><i class="icon-plus"></i></b>RSU</span>
-                <span><b class="legend-marker planned" aria-hidden="true"><i class="icon-navigation"></i></b>Pos arsip</span>
+                <span><b class="legend-marker planned" aria-hidden="true"><i class="icon-navigation"></i></b>Pos
+                  arsip</span>
                 <span><b class="legend-radius" aria-hidden="true"></b>Pos &amp; radius simulasi</span>
               </div>
             </div>
@@ -144,22 +166,41 @@
 
         <section id="peringkat" class="card rank-card" aria-labelledby="rank-title">
           <header class="card-head">
-            <div><h2 id="rank-title">Prioritas Kecamatan</h2><p>Peringkat berdasarkan skor akses</p></div>
+            <div>
+              <h2 id="rank-title">Prioritas Kecamatan</h2>
+              <p>Peringkat berdasarkan skor akses</p>
+            </div>
           </header>
           <div class="rank-table-wrap">
             <table class="rank-table" aria-label="Peringkat prioritas kecamatan">
-              <thead><tr><th scope="col">No.</th><th scope="col">Kecamatan</th><th scope="col">Kelas</th><th scope="col">Skor</th></tr></thead>
-              <tbody id="rank-body"><tr><td colspan="4">Memuat data…</td></tr></tbody>
+              <thead>
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">Kecamatan</th>
+                  <th scope="col">Kelas</th>
+                  <th scope="col">Skor</th>
+                </tr>
+              </thead>
+              <tbody id="rank-body">
+                <tr>
+                  <td colspan="4">Memuat data…</td>
+                </tr>
+              </tbody>
             </table>
           </div>
-          <footer class="rank-footer"><i class="icon-mouse-pointer-2" aria-hidden="true"></i> Pilih kecamatan untuk melihat detail di peta.</footer>
+          <footer class="rank-footer"><i class="icon-mouse-pointer-2" aria-hidden="true"></i> Pilih kecamatan untuk
+            melihat detail di peta.</footer>
         </section>
       </div>
 
       <section class="card details-card" id="detail" aria-labelledby="detail-title" hidden>
         <header class="card-head">
-          <div><p id="detail-type" class="detail-type"></p><h2 id="detail-title" tabindex="-1"></h2></div>
-          <button class="button outline icon-button" id="detail-close" title="Tutup detail" aria-label="Tutup detail"><i class="icon-x"></i></button>
+          <div>
+            <p id="detail-type" class="detail-type"></p>
+            <h2 id="detail-title" tabindex="-1"></h2>
+          </div>
+          <button class="button outline icon-button" id="detail-close" title="Tutup detail" aria-label="Tutup detail"><i
+              class="icon-x"></i></button>
         </header>
         <div class="detail-content" id="detail-content"></div>
       </section>
@@ -167,80 +208,162 @@
       <div class="charts-grid">
         <section id="tren" class="card trend-card" aria-labelledby="trend-title">
           <header class="card-head">
-            <div><h2 id="trend-title">Tren Populasi Lansia</h2><p id="trend-caption">Perubahan jumlah lansia pada 2021–2026</p></div>
+            <div>
+              <h2 id="trend-title">Tren Populasi Lansia</h2>
+              <p id="trend-caption">Perubahan jumlah lansia pada 2021–2026</p>
+            </div>
           </header>
           <div class="trend-controls">
-            <label><span class="visually-hidden">Wilayah grafik</span><select id="trend-district"><option value="">Kabupaten Pringsewu</option></select></label>
-            <label><span class="visually-hidden">Indikator grafik</span><select id="trend-metric"><option value="jumlah">Jumlah lansia</option><option value="kepadatan">Kepadatan</option></select></label>
+            <label><span class="visually-hidden">Wilayah grafik</span><select id="trend-district">
+                <option value="">Kabupaten Pringsewu</option>
+              </select></label>
+            <label><span class="visually-hidden">Indikator grafik</span><select id="trend-metric">
+                <option value="jumlah">Jumlah lansia</option>
+                <option value="kepadatan">Kepadatan</option>
+              </select></label>
           </div>
-          <div class="chart-container"><canvas id="trend-chart" role="img" aria-label="Grafik tren populasi lansia menurut tahun"></canvas></div>
-          <details class="chart-data"><summary>Data grafik per tahun</summary><div id="chart-data"></div></details>
+          <div class="chart-container"><canvas id="trend-chart" role="img"
+              aria-label="Grafik tren populasi lansia menurut tahun"></canvas></div>
+          <details class="chart-data">
+            <summary>Data grafik per tahun</summary>
+            <div id="chart-data"></div>
+          </details>
         </section>
 
         <section class="card" aria-labelledby="access-title">
           <header class="card-head">
-            <div><h2 id="access-title">Akses per Kecamatan</h2><p>Estimasi waktu tempuh ke RSU rujukan dari titik kecamatan</p></div>
+            <div>
+              <h2 id="access-title">Akses per Kecamatan</h2>
+              <p>Estimasi waktu tempuh ke RSU rujukan dari titik kecamatan</p>
+            </div>
           </header>
           <div class="access-filters">
-            <label class="search"><i class="icon-search" aria-hidden="true"></i><span class="visually-hidden">Cari kecamatan</span><input type="search" id="access-search" placeholder="Cari kecamatan…"></label>
-            <label><span class="visually-hidden">Filter kelas prioritas</span><select id="access-class"><option value="">Semua kelas</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select></label>
+            <label class="search"><i class="icon-search" aria-hidden="true"></i><span class="visually-hidden">Cari
+                kecamatan</span><input type="search" id="access-search" placeholder="Cari kecamatan…"></label>
+            <label><span class="visually-hidden">Filter kelas prioritas</span><select id="access-class">
+                <option value="">Semua kelas</option>
+                <option>Tinggi</option>
+                <option>Sedang</option>
+                <option>Rendah</option>
+              </select></label>
           </div>
-          <table class="access-table"><thead><tr><th scope="col">Kecamatan</th><th scope="col">Waktu</th><th scope="col">Lansia</th></tr></thead><tbody id="access-body"></tbody></table>
+          <table class="access-table">
+            <thead>
+              <tr>
+                <th scope="col">Kecamatan</th>
+                <th scope="col">Waktu</th>
+                <th scope="col">Lansia</th>
+              </tr>
+            </thead>
+            <tbody id="access-body"></tbody>
+          </table>
         </section>
       </div>
 
       <section id="skenario" class="card scenario-card" aria-labelledby="scenario-title">
-        <header class="card-head"><div><h2 id="scenario-title">Skenario Pos Layanan</h2><p>Uji cakupan layanan kesehatan bergerak dan siaga ambulans rujukan.</p></div><button class="button outline" id="start-simulation-bottom"><i class="icon-map-pin-plus" aria-hidden="true"></i> Simulasi Tambah Pos</button></header>
+        <header class="card-head">
+          <div>
+            <h2 id="scenario-title">Skenario Pos Layanan</h2>
+            <p>Uji cakupan layanan kesehatan bergerak dan siaga ambulans rujukan.</p>
+          </div><button class="button outline" id="start-simulation-bottom"><i class="icon-map-pin-plus"
+              aria-hidden="true"></i> Simulasi Tambah Pos</button>
+        </header>
         <div id="scenario-list" class="scenario-list"></div>
       </section>
-      <footer class="main-footer"><span>Pringcare · WebGIS Kesehatan Kabupaten Pringsewu</span><button id="footer-method" class="text-button">Sumber data</button></footer>
+      <footer class="main-footer"><span>Pringcare · WebGIS Kesehatan Kabupaten Pringsewu</span><button
+          id="footer-method" class="text-button">Sumber data</button></footer>
     </main>
   </div>
 
   <dialog id="input-dialog" aria-labelledby="input-title">
-    <header class="dialog-head"><div><h2 id="input-title">Input Data Lansia</h2><p>Simpan revisi atau proyeksi penduduk berdasarkan kecamatan dan tahun.</p></div><button type="button" class="button outline icon-button" data-close="input-dialog" aria-label="Tutup form"><i class="icon-x"></i></button></header>
+    <header class="dialog-head">
+      <div>
+        <h2 id="input-title">Input Data Lansia</h2>
+        <p>Simpan revisi atau proyeksi penduduk berdasarkan kecamatan dan tahun.</p>
+      </div><button type="button" class="button outline icon-button" data-close="input-dialog"
+        aria-label="Tutup form"><i class="icon-x"></i></button>
+    </header>
     <form id="population-form">
       <div class="form-grid">
         <label class="span-2">Kecamatan<select id="input-district" name="kecamatan" autofocus required></select></label>
         <label>Tahun<input id="input-year" name="tahun" type="number" min="2021" max="2100" step="1" required></label>
-        <label>Jumlah lansia<input id="input-population" name="jumlah" type="number" min="0" max="10000000" step="1" required></label>
+        <label>Jumlah lansia<input id="input-population" name="jumlah" type="number" min="0" max="10000000" step="1"
+            required></label>
       </div>
       <p id="input-current" class="form-note"></p>
       <p id="input-error" class="form-error" role="alert" hidden></p>
-      <div class="dialog-actions"><button type="button" class="button outline" data-close="input-dialog">Batal</button><button class="button primary" type="submit"><i class="icon-save" aria-hidden="true"></i> Simpan Data</button></div>
+      <div class="dialog-actions"><button type="button" class="button outline"
+          data-close="input-dialog">Batal</button><button class="button primary" type="submit"><i class="icon-save"
+            aria-hidden="true"></i> Simpan Data</button></div>
     </form>
   </dialog>
 
   <dialog id="simulation-dialog" aria-labelledby="simulation-title">
-    <header class="dialog-head"><div><h2 id="simulation-title">Simulasi Pos Layanan</h2><p id="simulation-coordinates"></p></div><button type="button" class="button outline icon-button" data-close="simulation-dialog" aria-label="Tutup simulasi"><i class="icon-x"></i></button></header>
+    <header class="dialog-head">
+      <div>
+        <h2 id="simulation-title">Simulasi Pos Layanan</h2>
+        <p id="simulation-coordinates"></p>
+      </div><button type="button" class="button outline icon-button" data-close="simulation-dialog"
+        aria-label="Tutup simulasi"><i class="icon-x"></i></button>
+    </header>
     <form id="simulation-form">
       <div class="form-grid" id="simulation-fields">
-        <label class="span-2">Nama skenario<input id="simulation-name" name="nama" type="text" maxlength="80" placeholder="Contoh: Pos Mobile Clinic Pardasuka" required autofocus></label>
-        <label>Jenis layanan<select id="simulation-kind" name="jenis"><option>Layanan Kesehatan Bergerak</option><option>Siaga Ambulans Rujukan</option></select></label>
-        <label>Radius jangkauan (km)<input id="simulation-radius" name="radius" type="number" min="1" max="25" value="5" step="any" required></label>
+        <label class="span-2">Nama skenario<input id="simulation-name" name="nama" type="text" maxlength="80"
+            placeholder="Contoh: Pos Mobile Clinic Pardasuka" required autofocus></label>
+        <label>Jenis layanan<select id="simulation-kind" name="jenis">
+            <option>Layanan Kesehatan Bergerak</option>
+            <option>Siaga Ambulans Rujukan</option>
+          </select></label>
+        <label>Radius jangkauan (km)<input id="simulation-radius" name="radius" type="number" min="1" max="25" value="5"
+            step="any" required></label>
       </div>
       <div id="simulation-results" aria-live="polite"></div>
       <p id="simulation-error" class="form-error" role="alert" hidden></p>
-      <div class="dialog-actions"><button type="button" class="button outline" data-close="simulation-dialog">Tutup</button><button id="save-simulation" class="button primary" type="submit"><i class="icon-save" aria-hidden="true"></i> Simpan Skenario</button></div>
+      <div class="dialog-actions"><button type="button" class="button outline"
+          data-close="simulation-dialog">Tutup</button><button id="save-simulation" class="button primary"
+          type="submit"><i class="icon-save" aria-hidden="true"></i> Simpan Skenario</button></div>
     </form>
   </dialog>
 
   <dialog id="method-dialog" aria-labelledby="method-title">
-    <header class="dialog-head"><div><h2 id="method-title">Sumber &amp; Metodologi</h2><p>Pemetaan akses rujukan lansia Kabupaten Pringsewu</p></div><button type="button" class="button outline icon-button" data-close="method-dialog" aria-label="Tutup metodologi"><i class="icon-x"></i></button></header>
+    <header class="dialog-head">
+      <div>
+        <h2 id="method-title">Sumber &amp; Metodologi</h2>
+        <p>Pemetaan akses rujukan lansia Kabupaten Pringsewu</p>
+      </div><button type="button" class="button outline icon-button" data-close="method-dialog"
+        aria-label="Tutup metodologi"><i class="icon-x"></i></button>
+    </header>
     <div class="method-content">
       <h3>Sumber dan cakupan</h3>
-      <p>Koordinat, jumlah lansia, dan estimasi akses sembilan kecamatan diambil dari GeoPackage titik kecamatan dalam arsip ProjekAkhirSIG. Angka lansia 2026 adalah proyeksi kohor BPS–PRIMA.</p>
+      <p>Koordinat, jumlah lansia, dan estimasi akses sembilan kecamatan diambil dari GeoPackage titik kecamatan dalam
+        arsip ProjekAkhirSIG. Angka lansia 2026 adalah proyeksi kohor BPS–PRIMA.</p>
       <h3>Ambang dan skor akses</h3>
-      <p>Jangkauan primer &lt;25 menit, sekunder 25 hingga &lt;40 menit, batas kritis 40–55 menit, dan luar jangkauan &gt;55 menit. KPI populasi menjumlahkan seluruh lansia di kecamatan yang titik perwakilannya berada di luar jangkauan.</p>
-      <p>Skor sumber 2026 menjadi acuan. Pringcare memperbarui skor berdasarkan perubahan kepadatan, dengan bobot kepadatan 45% dan waktu tempuh 55%. Waktu tempuh rujukan berasal dari arsip.</p>
+      <p>Jangkauan primer &lt;25 menit, sekunder 25 hingga &lt;40 menit, batas kritis 40–55 menit, dan luar jangkauan
+        &gt;55 menit. KPI populasi menjumlahkan seluruh lansia di kecamatan yang titik perwakilannya berada di luar
+        jangkauan.</p>
+      <p>Skor sumber 2026 menjadi acuan. Pringcare memperbarui skor berdasarkan perubahan kepadatan, dengan bobot
+        kepadatan 45% dan waktu tempuh 55%. Waktu tempuh rujukan berasal dari arsip.</p>
       <h3>Cakupan simulasi</h3>
-      <p>Turf.js mengukur jarak garis lurus dari pos ke titik perwakilan kecamatan. Angka populasi menunjukkan total lansia di kecamatan yang titiknya masuk radius. Kondisi jalan dan waktu respons ambulans memerlukan analisis tersendiri.</p>
+      <p>Turf.js mengukur jarak garis lurus dari pos ke titik perwakilan kecamatan. Angka populasi menunjukkan total
+        lansia di kecamatan yang titiknya masuk radius. Kondisi jalan dan waktu respons ambulans memerlukan analisis
+        tersendiri.</p>
     </div>
   </dialog>
   <dialog id="delete-dialog" aria-labelledby="delete-title">
-    <header class="dialog-head"><div><h2 id="delete-title">Hapus skenario pos?</h2><p id="delete-name"></p></div></header>
-    <div class="delete-content"><p id="delete-error" role="alert" class="form-error" hidden></p><div class="dialog-actions"><button type="button" class="button outline" data-close="delete-dialog">Batal</button><button type="button" id="delete-confirm" class="button danger">Hapus Skenario</button></div></div>
+    <header class="dialog-head">
+      <div>
+        <h2 id="delete-title">Hapus skenario pos?</h2>
+        <p id="delete-name"></p>
+      </div>
+    </header>
+    <div class="delete-content">
+      <p id="delete-error" role="alert" class="form-error" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button outline"
+          data-close="delete-dialog">Batal</button><button type="button" id="delete-confirm" class="button danger">Hapus
+          Skenario</button></div>
+    </div>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 </body>
+
 </html>
